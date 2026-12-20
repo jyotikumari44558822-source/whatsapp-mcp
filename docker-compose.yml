@@ -1,0 +1,51 @@
+services:
+  whatsapp-bridge:
+    build:
+      context: .
+      dockerfile: whatsapp-bridge/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - whatsapp-data:/app/store
+    expose:
+      - "8080"
+    # Intentionally not published to the public host. Only the MCP service can reach it.
+
+  whatsapp-mcp:
+    build:
+      context: .
+      dockerfile: whatsapp-mcp-server/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8000"
+      WHATSAPP_API_BASE_URL: http://whatsapp-bridge:8080/api
+      MESSAGES_DB_PATH: /data/messages.db
+    volumes:
+      - whatsapp-data:/data:ro
+    depends_on:
+      - whatsapp-bridge
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      MCP_DOMAIN: ${MCP_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - whatsapp-mcp
+
+volumes:
+  whatsapp-data:
+  caddy-data:
+  caddy-config:
