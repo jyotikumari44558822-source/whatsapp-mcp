@@ -235,3 +235,19 @@ By default, just the metadata of the media is stored in the local database. The 
 - **WhatsApp Out of Sync**: If your WhatsApp messages get out of sync with the bridge, delete both database files (`whatsapp-bridge/store/messages.db` and `whatsapp-bridge/store/whatsapp.db`) and restart the bridge to re-authenticate.
 
 For additional Claude Desktop integration troubleshooting, see the [MCP documentation](https://modelcontextprotocol.io/quickstart/server#claude-for-desktop-integration-issues). The documentation includes helpful tips for checking logs and resolving common issues.
+
+
+## Remote ChatGPT MCP deployment
+
+This fork includes an optional Streamable HTTP entry point for remote MCP clients, including ChatGPT custom MCP servers. The original local STDIO workflow remains available and unchanged.
+
+- Remote server: `whatsapp-mcp-server/remote_server.py`
+- Endpoint: `https://<your-domain>/mcp`
+- OAuth resource metadata: `https://<your-domain>/.well-known/oauth-protected-resource`
+- Deployment: Docker Compose + Caddy (automatic HTTPS)
+- Authentication: JWT access-token validation against an OAuth provider's JWKS; fail-closed by default
+- Persistence: Docker named volume stores the WhatsApp device session and message database
+
+Read [CHATGPT_CONNECTOR.md](./CHATGPT_CONNECTOR.md) and copy [\.env.example](./.env.example) to `.env` before deploying. You must configure a real MCP-compatible OAuth 2.1 authorization server; this repository is the protected resource server and does not issue OAuth tokens itself. Never expose the bridge REST API directly to the public internet.
+
+The local Claude Desktop/Cursor STDIO configuration remains available using the original `main.py` entry point.
