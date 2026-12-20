@@ -21,6 +21,9 @@ jobs:
       - name: Import remote MCP application
         working-directory: whatsapp-mcp-server
         run: python -c "import remote_server; remote_server.create_app()"
+      - name: Run remote MCP authentication tests
+        working-directory: whatsapp-mcp-server
+        run: pytest -q
   bridge:
     runs-on: ubuntu-latest
     steps:
