@@ -1,0 +1,30 @@
+name: Remote MCP checks
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install remote MCP dependencies
+        run: pip install -r whatsapp-mcp-server/requirements-remote.txt
+      - name: Compile Python sources
+        run: python -m compileall -q whatsapp-mcp-server
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: whatsapp-bridge/go.mod
+      - name: Build WhatsApp bridge
+        working-directory: whatsapp-bridge
+        run: go build ./...
