@@ -8,12 +8,10 @@ from __future__ import annotations
 
 import hmac
 import os
-from typing import Any
 
 import jwt
 import uvicorn
 from jwt import PyJWKClient
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
@@ -71,9 +69,9 @@ class MCPAuthenticationMiddleware:
             options={"require": ["exp", "iss", "aud"]},
         )
         required_scopes = {
-            item for item in os.getenv("MCP_REQUIRED_SCOPES", "").split() if item
+            item for item in os.getenv("MCP_REQUIRED_SCOPES", "whatsapp.read whatsapp.send").split() if item
         }
-        granted = claims.get("scope", "")
+        granted = claims.get("scope", claims.get("scp", ""))
         granted_scopes = set(granted.split()) if isinstance(granted, str) else set(granted or [])
         return required_scopes.issubset(granted_scopes)
 
@@ -102,7 +100,7 @@ class MCPAuthenticationMiddleware:
             # Do not leak token, issuer, key, or validation details to callers.
             valid = False
         if not valid:
-            await self._unauthorized(scope, receive, send, "insufficient_scope")
+            await self._unauthorized(scope, receive, send, "invalid_token")
             return
 
         await self.app(scope, receive, send)
