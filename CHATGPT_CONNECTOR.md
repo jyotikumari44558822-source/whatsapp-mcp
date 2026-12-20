@@ -51,7 +51,7 @@ Caddy obtains and renews the HTTPS certificate automatically when DNS and inboun
 
 In ChatGPT on the web, open Plugins, choose **Add custom MCP server**, enter the HTTPS MCP endpoint (`https://<your-domain>/mcp`), choose OAuth, complete the provider's consent flow, and create the plugin. Review the discovered tools and keep write actions disabled until you have tested the connection.
 
-ChatGPT's exact availability depends on the account/workspace plan and admin permissions. A repository deployment alone does not enable custom MCP connections on every ChatGPT plan.
+**Plan limitation:** OpenAI's current Help Center says custom MCP server connections are available on ChatGPT Business and Enterprise/Edu (web). They are not listed as available on Free. Because this GitHub account is currently using ChatGPT Free, the server can be prepared and hosted, but it cannot be added directly to this Free ChatGPT account unless the plan/workspace changes. See https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt.
 
 ## Local-only bearer-token smoke test
 
