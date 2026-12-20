@@ -53,6 +53,12 @@ In ChatGPT on the web, open Plugins, choose **Add custom MCP server**, enter the
 
 **Plan limitation:** OpenAI's current Help Center says custom MCP server connections are available on ChatGPT Business and Enterprise/Edu (web). They are not listed as available on Free. Because this GitHub account is currently using ChatGPT Free, the server can be prepared and hosted, but it cannot be added directly to this Free ChatGPT account unless the plan/workspace changes. See https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt.
 
+## Deployment readiness and limitations
+
+The Docker Compose stack is intended for a small VPS or another host that supports Docker Compose, persistent named volumes, inbound TCP ports 80/443, and a stable public DNS name. The WhatsApp bridge session and message database must remain on persistent storage; do not deploy this stack to a free tier that sleeps or discards its filesystem. The MCP process now honors the platform-provided `PORT` variable when `MCP_PORT` is not set.
+
+A real deployment is not complete until the operator supplies a domain, host, and OAuth authorization-server settings, then scans the WhatsApp QR code and verifies the actual ChatGPT OAuth handshake. Those account-specific steps cannot be safely fabricated in a repository commit.
+
 ## Local-only bearer-token smoke test
 
 For a private local test only, set `MCP_AUTH_MODE=bearer` and a long random `MCP_BEARER_TOKEN`. This is not a replacement for the OAuth flow expected for a user-linked ChatGPT connector.
