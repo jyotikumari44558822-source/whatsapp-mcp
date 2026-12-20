@@ -1,0 +1,4 @@
+{$MCP_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy whatsapp-mcp:8000
+}
