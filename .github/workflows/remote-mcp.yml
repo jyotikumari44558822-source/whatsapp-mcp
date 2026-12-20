@@ -18,6 +18,9 @@ jobs:
         run: pip install -r whatsapp-mcp-server/requirements-remote.txt
       - name: Compile Python sources
         run: python -m compileall -q whatsapp-mcp-server
+      - name: Import remote MCP application
+        working-directory: whatsapp-mcp-server
+        run: python -c "import remote_server; remote_server.create_app()"
   bridge:
     runs-on: ubuntu-latest
     steps:
